@@ -16,7 +16,7 @@ h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.12;text-wrap:balance;ma
 a:focus-visible{outline:3px solid var(--a);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.hd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;background:var(--hdbg);box-shadow:0 0 0 100vmax var(--hdbg);clip-path:inset(0 -100vmax);border-bottom:1px solid var(--hdline)}
+.hd{background:var(--hdbg);box-shadow:0 0 0 100vmax var(--hdbg);clip-path:inset(0 -100vmax);border-bottom:1px solid var(--hdline)}
 .hd h1{font-size:clamp(38px,6vw,64px);font-weight:700;letter-spacing:-.01em;display:flex;flex-wrap:wrap;gap:.1em .3em}
 .hd h1 .t{display:inline-flex;gap:.06em}
 .hd h1 .t i{font-style:normal;width:1.1em;height:1.1em;display:grid;place-items:center;border:.06em solid var(--ink);background:var(--paper);border-radius:.12em;font-size:.86em;animation:pop .6s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--n)*80ms)}
@@ -26,8 +26,6 @@ a:focus-visible{outline:3px solid var(--a);outline-offset:3px}
 .stat{display:flex;gap:28px;margin-top:18px}
 .stat b{display:block;font-family:"Noto Serif KR",serif;font-size:34px;line-height:1}
 .stat span{font-size:14px;color:var(--mute)}
-.hero{width:100%;height:auto;display:block}
-@media(max-width:760px){.hd{grid-template-columns:minmax(0,1fr)}.hero{max-width:420px}}
 </style>
 </head>
 <body>
@@ -38,20 +36,6 @@ a:focus-visible{outline:3px solid var(--a);outline-offset:3px}
  <p>수학 단원 개념과 생활상식을 섞은 가로세로 낱말 퍼즐이에요. 카드를 누르면 퍼즐이 열려요. 다 풀면 반·번호·이름을 쓰고 제출해 주세요.</p>
  <div class="stat"><div><b id="nP">2</b><span>퍼즐</span></div><div><b id="nW">30</b><span>낱말</span></div></div>
 </div>
-<svg class="hero" viewBox="0 0 420 260" role="img" aria-label="가로세로 낱말 퍼즐 격자 그림">
- <g stroke="var(--ink)" stroke-width="2.5" fill="var(--paper)">
-  <rect x="60" y="30" width="50" height="50" rx="6"/><rect x="60" y="80" width="50" height="50" rx="6"/><rect x="60" y="130" width="50" height="50" rx="6"/>
-  <rect x="110" y="130" width="50" height="50" rx="6" fill="#f2b632"/><rect x="160" y="130" width="50" height="50" rx="6" fill="#f2b632"/><rect x="210" y="130" width="50" height="50" rx="6" fill="#f2b632"/>
-  <rect x="210" y="80" width="50" height="50" rx="6"/><rect x="210" y="180" width="50" height="50" rx="6"/>
-  <rect x="260" y="80" width="50" height="50" rx="6"/><rect x="310" y="80" width="50" height="50" rx="6"/>
- </g>
- <g font-family="Noto Serif KR,serif" font-size="26" font-weight="700" text-anchor="middle" fill="var(--ink)">
-  <text x="85" y="64">포</text><text x="85" y="114">물</text><text x="85" y="164">선</text>
-  <text x="135" y="164" fill="#14213d">함</text><text x="185" y="164" fill="#14213d">수</text><text x="235" y="164" fill="#14213d">식</text>
-  <text x="285" y="114">근</text><text x="335" y="114">?</text>
- </g>
- <g font-size="12" font-weight="700" fill="var(--c)"><text x="66" y="46">1</text><text x="216" y="96">2</text></g>
-</svg>
 </header>
 
 <main class="band" style="padding-top:clamp(22px,3vw,36px)">
