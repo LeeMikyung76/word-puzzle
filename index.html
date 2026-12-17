@@ -33,32 +33,27 @@ a:focus-visible{outline:3px solid var(--a);outline-offset:3px}
 <header class="band hd">
 <div>
  <h1 aria-label="낱말 퍼즐 교실"><span class="t"><i style="--n:0">낱</i><i style="--n:1">말</i></span><span class="t"><i style="--n:2">퍼</i><i style="--n:3">즐</i></span><span>교실</span></h1>
- <p>수학 단원 개념과 생활상식을 섞은 가로세로 낱말 퍼즐이에요. 카드를 누르면 퍼즐이 열려요. 다 풀면 반·번호·이름을 쓰고 제출해 주세요.</p>
+ <p>수학 단원 개념과 생활상식을 섞은 가로세로 낱말 퍼즐이에요. 목록에서 퍼즐을 누르면 바로 열려요. 다 풀면 반·번호·이름을 쓰고 제출해 주세요.</p>
  <div class="stat"><div><b id="nP">2</b><span>퍼즐</span></div><div><b id="nW">30</b><span>낱말</span></div></div>
 </div>
 </header>
 
 <main class="band" style="padding-top:clamp(22px,3vw,36px)">
 <style>
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
-.app{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
-.app:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:0 10px 24px -14px rgba(20,33,61,.45)}
-.pic{background:var(--tint);aspect-ratio:16/9;display:grid;place-items:center;border-bottom:1px solid var(--line)}
-.pic svg{width:80%;height:84%}
-.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.topic{font-size:13px;font-weight:700}
-.no{font-size:13px;color:var(--mute)}
-.app h3{font-size:21px;font-weight:600}
-.tags{display:flex;flex-wrap:wrap;gap:5px}
-.tags span{font-size:12.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
-.meta{margin:0;color:var(--mute);font-size:15px;flex:1}
-.go{font-weight:700;font-size:15px;margin-top:4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.st{font-weight:500;font-size:13px;color:var(--mute)}
-.st.ok{color:var(--ok)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:900px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 20px;align-items:center;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--col);border-radius:14px;padding:16px 20px;color:inherit;text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.row:hover{border-color:var(--ink);border-left-color:var(--col);transform:translateX(3px);box-shadow:0 8px 20px -14px rgba(20,33,61,.45)}
+.num{font-family:"Noto Serif KR",serif;font-size:34px;font-weight:700;line-height:1;color:var(--col);min-width:1.2em;text-align:center}
+.row h3{font-size:20px;font-weight:600}
+.info{margin:4px 0 0;color:var(--mute);font-size:15px}
+.info b{color:var(--col);font-weight:700}
+.side{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.go{font-weight:700;font-size:15px;color:var(--col);white-space:nowrap}
+.st{font-size:13px;color:var(--mute)}.st.ok{color:var(--ok);font-weight:700}
+@media(max-width:600px){.row{grid-template-columns:auto minmax(0,1fr);padding:14px 16px}.side{grid-column:2;align-items:flex-start;text-align:left}}
 .foot{margin-top:28px;font-size:14px;color:var(--mute);max-width:80ch}
 </style>
-<div class="grid" id="grid"></div>
+<ol class="list" id="list"></ol>
 <p class="foot">수학 단서: 비상교육 『중등 수학 3』 해당 단원 학습 내용에 맞춰 재구성. 풀던 내용은 이 기기의 브라우저에 저장되어 이어서 풀 수 있어요.</p>
 </main>
 
@@ -68,20 +63,16 @@ a:focus-visible{outline:3px solid var(--a);outline-offset:3px}
 const P=window.PUZZLES,COL=['var(--a)','var(--c)','var(--b)','var(--ok)','var(--d)'];
 document.getElementById('nP').textContent=P.length;
 document.getElementById('nW').textContent=P.reduce((s,p)=>s+p.W.length,0);
-const pic=p=>{
-  const s=16,keys=Object.keys(p.cells).map(k=>k.split(',').map(Number));
-  return `<svg viewBox="-2 -2 ${10*s+4} ${8*s+4}" aria-hidden="true">${keys.map(([r,c])=>{const n=p.num[r+','+c];
-    return `<rect x="${c*s}" y="${r*s}" width="${s-2}" height="${s-2}" rx="2.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2"/>${n?`<text x="${c*s+2}" y="${r*s+6.5}" font-size="5.5" font-weight="700" fill="var(--c)">${n}</text>`:''}`}).join('')}</svg>`};
 const state=p=>{try{const o=JSON.parse(localStorage.getItem('xw-m3-'+p.id+'-web'));if(!o)return['',''];
   if(o.sent)return['제출함','ok'];if(o.done)return['다 풀었어요 · 제출 전',''];
   const n=Object.keys(o.v||{}).length;return n?[`푸는 중 · ${n}/${Object.keys(p.cells).length}칸`,'']:['','']}catch(e){return['','']}};
-document.getElementById('grid').innerHTML=P.map((p,i)=>{const col=COL[i%COL.length],[st,cls]=state(p),a=p.W.filter(w=>w.d==='a').length;
-  return `<a class="app" href="puzzle.html?p=${p.id}"><div class="pic">${pic(p)}</div><div class="body">
-  <div class="top"><span class="topic" style="color:${col}">중3 · ${p.units}</span><span class="no">퍼즐 ${p.no}</span></div>
-  <h3>${p.title}</h3>
-  <div class="tags">${p.topics.map(t=>`<span>${t}</span>`).join('')}<span>생활상식</span></div>
-  <p class="meta">가로 ${a}개 · 세로 ${p.W.length-a}개, 모두 ${p.W.length}개 낱말</p>
-  <span class="go" style="color:${col}">퍼즐 풀러 가기 →<span class="st ${cls}">${st}</span></span></div></a>`}).join('');
+document.getElementById('list').innerHTML=P.map((p,i)=>{const [st,cls]=state(p),a=p.W.filter(w=>w.d==='a').length;
+  return `<li><a class="row" style="--col:${COL[i%COL.length]}" href="puzzle.html?p=${p.id}">
+  <span class="num">${p.no}</span>
+  <div><h3>${p.title}</h3>
+  <p class="info"><b>중3 · ${p.units}</b> · ${p.topics.join(' · ')} · 생활상식</p>
+  <p class="info">가로 ${a}개 · 세로 ${p.W.length-a}개, 모두 ${p.W.length}개 낱말</p></div>
+  <div class="side"><span class="go">풀러 가기 →</span>${st?`<span class="st ${cls}">${st}</span>`:''}</div></a></li>`}).join('');
 }
 </script>
 </body>
