@@ -17,9 +17,9 @@ a:focus-visible{outline:3px solid var(--a);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .hd{background:var(--hdbg);box-shadow:0 0 0 100vmax var(--hdbg);clip-path:inset(0 -100vmax);border-bottom:1px solid var(--hdline)}
-.hd h1{font-size:clamp(38px,6vw,64px);font-weight:700;letter-spacing:-.01em;display:flex;flex-wrap:wrap;gap:.1em .3em}
-.hd h1 .t{display:inline-flex;gap:.06em}
-.hd h1 .t i{font-style:normal;width:1.1em;height:1.1em;display:grid;place-items:center;border:.06em solid var(--ink);background:var(--paper);border-radius:.12em;font-size:.86em;animation:pop .6s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--n)*80ms)}
+.hd h1{font-size:clamp(38px,6vw,64px);font-weight:700;letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:center;gap:.1em .3em}
+.hd h1 .t{display:inline-flex;gap:.08em}
+.hd h1 .t i{font-style:normal;width:1.5em;height:1.5em;line-height:1;display:grid;place-items:center;border:.07em solid var(--ink);background:var(--paper);border-radius:.16em;font-size:.7em;animation:pop .6s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--n)*80ms)}
 .hd h1 .t i:nth-child(2){background:#f2b632;color:#14213d}
 @keyframes pop{from{opacity:0;scale:.4;translate:0 .3em}}
 .hd p{margin:.7em 0 0;color:light-dark(#4a5570,#a9b5cc);max-width:52ch;font-size:17px}
