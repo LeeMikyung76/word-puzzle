@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>낱말 퍼즐</title>
 <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -76,6 +76,8 @@ nav.pager span{font-size:14px;color:var(--mute)}
 #dlg button.go{background:#141a33;color:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<style id="nozoom">html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+<script id="nozoom-js">(()=>{const s=e=>e.preventDefault(),o={passive:false};['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,s,o));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},o)})();</script>
 </head>
 <body>
 <header><div class="wrap">

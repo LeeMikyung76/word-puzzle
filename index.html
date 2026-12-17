@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>낱말 퍼즐 교실</title>
 <meta name="description" content="중학교 3학년 수학 단원과 생활상식을 섞은 가로세로 낱말 퍼즐 모음. 퍼즐 카드를 누르면 퍼즐이 열리고, 다 풀면 제출할 수 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,6 +27,8 @@ a:focus-visible{outline:3px solid var(--a);outline-offset:3px}
 .stat b{display:block;font-family:"Noto Serif KR",serif;font-size:34px;line-height:1}
 .stat span{font-size:14px;color:var(--mute)}
 </style>
+<style id="nozoom">html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+<script id="nozoom-js">(()=>{const s=e=>e.preventDefault(),o={passive:false};['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,s,o));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},o)})();</script>
 </head>
 <body>
 
