@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>낱말 퍼즐</title>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#141a33;--blue:#2747d8;--sun:#ffd23f;--soft:#eef1fd;--line:#141a33;--ok:#12a150;--bad:#e5484d;--mute:#5a6286}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.cell,.big{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:0 14px;font-weight:700}
+button:disabled{opacity:.5;cursor:wait}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--blue);color:#fff}
+.home{display:inline-block;color:#fff;text-decoration:none;font-weight:700;font-size:15px;opacity:.9;margin-bottom:6px}.home:hover{opacity:1;text-decoration:underline}
+#code{width:7em}#codeWrap[hidden]{display:none}
+header .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between;padding-block:18px}
+header h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0}
+header p{margin:4px 0 0;opacity:.9}
+.stats{display:flex;gap:18px;flex-wrap:wrap}
+.stats div{text-align:center}.stats b{display:block;font:28px/1 "Do Hyeon",sans-serif;color:var(--sun)}
+.stats span{font-size:13px}
+.who{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
+.who input{min-height:40px;border-radius:8px;border:0;padding:0 10px;color:#141a33;background:#fff;font-size:16px}
+#ban,#no{width:4.5em}#name{width:7em}
+main.wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;padding-block:22px 28px}
+@media(max-width:860px){main.wrap{grid-template-columns:minmax(0,1fr)}}
+.entry{background:var(--soft);border-radius:16px;padding:14px;margin-bottom:16px}
+.cur{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--blue);color:#fff;white-space:nowrap}
+.tag.s{background:var(--sun);color:#141a33}
+.cur .big{font-size:24px}
+#q{margin:6px 0 10px;min-height:3em}
+form{display:flex;gap:8px;flex-wrap:wrap}
+#ans{flex:1 1 12em;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:0 12px;font-size:20px;letter-spacing:.1em}
+form button,#bs{background:var(--blue);color:#fff;border-color:var(--blue)}
+#msg{min-height:1.6em;margin:8px 0 0;font-weight:700}
+#msg.bad{color:var(--bad)}#msg.ok{color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:620px;margin:0 auto}
+.cell{aspect-ratio:1;position:relative;border-radius:8px;display:grid;place-items:center;font-size:clamp(18px,4.4vw,32px);line-height:1;padding:0;min-height:0}
+.cell.x{background:transparent;border:0}
+.cell.l{border:2px solid var(--line);background:var(--bg)}
+.cell.on{background:var(--sun);color:#141a33}
+.cell.here{box-shadow:inset 0 0 0 3px var(--blue)}
+.cell.good{background:var(--ok);color:#fff;border-color:var(--ok)}
+.cell.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.cell.hint::after{content:"";position:absolute;right:4px;bottom:4px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.6}
+.cell i{position:absolute;left:3px;top:2px;font:700 clamp(9px,1.6vw,12px)/1 "Noto Sans KR",sans-serif;font-style:normal}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.tools .warn{border-color:var(--bad);color:var(--bad)}
+.clues h2{font-size:26px;margin:0 0 6px;line-height:1.1}
+.clues ol{list-style:none;margin:0 0 22px;padding:0}
+.clues li button{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;width:100%;text-align:left;border:0;border-radius:10px;padding:8px 10px;font-weight:400;background:transparent;line-height:1.45}
+.clues li button:hover{background:var(--soft)}
+.clues li button.on{background:var(--sun)}
+.clues li button.done .n{background:var(--ok);color:#fff}
+.n{font:20px/1.6em "Do Hyeon",sans-serif;text-align:center;border-radius:8px;background:var(--soft);height:1.6em}
+.clues small{opacity:.75}
+.key{font-size:14px;color:var(--mute)}
+nav.pager{background:var(--soft)}
+nav.pager .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:16px}
+nav.pager a{text-decoration:none;display:inline-flex;align-items:center;border-radius:10px;border:2px solid var(--blue);background:var(--blue);color:#fff;border-color:var(--blue);font:22px "Do Hyeon",sans-serif;padding:0 22px;min-height:52px}
+nav.pager a.back{background:var(--bg);color:var(--ink);border-color:var(--line)}
+nav.pager span{font-size:14px;color:var(--mute)}
+#dlg{position:fixed;inset:0;background:rgb(14 19 48/.7);display:none;place-items:center;padding:16px;z-index:9}
+#dlg.show{display:grid}
+#dlg div{background:var(--sun);color:#141a33;border-radius:20px;padding:28px;max-width:440px;text-align:center}
+#dlg h2{font-size:40px;margin:0;line-height:1.1}
+#dlg p{font-size:18px}
+#dlg .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#dlg button{border-color:#141a33;background:#fff}
+#dlg button.go{background:#141a33;color:#fff}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div>
+    <a class="home" href="./">← 퍼즐 목록</a>
+    <h1 id="title">수학·생활상식 낱말 퍼즐</h1>
+    <p id="sub"></p>
+  </div>
+  <div class="who">
+    <input id="ban" inputmode="numeric" placeholder="반" aria-label="반" autocomplete="off">
+    <input id="no" inputmode="numeric" placeholder="번호" aria-label="번호" autocomplete="off">
+    <input id="name" placeholder="이름" aria-label="이름" autocomplete="off">
+    <span id="codeWrap" hidden><input id="code" placeholder="입장 코드" aria-label="입장 코드" autocomplete="off"></span>
+  </div>
+  <div class="stats">
+    <div><b id="tm">0:00</b><span>시간</span></div>
+    <div><b id="pg">0/15</b><span>맞힌 낱말</span></div>
+    <div><b id="ht">0</b><span>힌트</span></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+<section>
+  <div class="entry">
+    <div class="cur"><span class="big" id="cn">단서를 고르세요</span><span id="ct"></span></div>
+    <p id="q">격자의 칸이나 오른쪽 단서를 누르면 그 낱말이 노랗게 표시됩니다.</p>
+    <form id="f"><input id="ans" autocomplete="off" placeholder="정답 입력 (띄어쓰기 없이)"><button>칸에 넣기</button></form>
+    <p id="msg"></p>
+  </div>
+  <div class="grid" id="g"></div>
+  <div class="tools">
+    <button id="bc">채점하기</button>
+    <button id="bh">힌트 한 글자</button>
+    <button id="be">이 낱말 지우기</button>
+    <button id="bs">제출하기</button>
+    <button id="br" class="warn">처음부터</button>
+  </div>
+</section>
+<aside class="clues">
+  <h2>가로 →</h2><ol id="la"></ol>
+  <h2>세로 ↓</h2><ol id="ld"></ol>
+  <p class="key"><span class="tag">수학</span> 해당 단원 문항 · <span class="tag s">상식</span> 생활상식 문항<br>수학 단서: 비상교육 『중등 수학 3』 해당 단원 학습 내용에 맞춰 재구성</p>
+</aside>
+</main>
+
+<nav class="pager"><div class="wrap">
+  <div id="pv"></div>
+  <span id="pi"></span>
+  <div id="nx"></div>
+</div></nav>
+
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><div>
+  <h2 id="dh"></h2>
+  <p id="dt"></p>
+  <div class="row" id="db"></div>
+</div></div>
+
+<script src="config.js"></script>
+<script src="puzzles.js"></script>
+<script>
+{
+const LIST=window.PUZZLES,R=8,C=10,$=id=>document.getElementById(id);
+const pid=new URLSearchParams(location.search).get('p'),at=LIST.findIndex(p=>p.id===pid);
+if(at<0)location.replace('./');
+const PZ=LIST[at],W=PZ.W,cells=PZ.cells,num=PZ.num;
+const blank=()=>({v:{},h:{},hints:0,t0:Date.now(),done:0,solved:[]});
+const load=(k,d)=>{try{const o=JSON.parse(localStorage.getItem(k));return o?Object.assign(d,o):d}catch(e){return d}};
+const put=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}};
+const api=async(action,data)=>{const r=await fetch(window.API_URL,{method:'POST',body:JSON.stringify(Object.assign({action,pid},data))});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'error');return j};
+
+// 학생 정보는 모든 퍼즐이 함께 씁니다.
+const P=load('xw-m3-who',{ban:'',no:'',name:'',code:''});
+['ban','no','name','code'].forEach(id=>{$(id).value=P[id]||'';$(id).oninput=e=>{P[id]=e.target.value.trim();put('xw-m3-who',P)}});
+let needCode=false;
+api('info').then(j=>{needCode=j.needCode;$('codeWrap').hidden=!needCode}).catch(()=>{});
+
+const K='xw-m3-'+pid+'-web',save=()=>put(K,S);
+let S=load(K,blank()),sel=-1,cur=null,marks={},busy=false;save();
+const btn=k=>$('g').querySelector(`[data-k="${k}"]`);
+
+$('title').textContent=PZ.title;$('sub').textContent=`중3 · ${PZ.units} ${PZ.topics.join(' · ')}`;document.title=PZ.title;
+let html='';
+for(let r=0;r<R;r++)for(let c=0;c<C;c++){const k=r+','+c;html+=cells[k]?`<button class="cell l" data-k="${k}" aria-label="${r+1}행 ${c+1}열">${num[k]?`<i>${num[k]}</i>`:''}<span></span></button>`:'<div class="cell x"></div>'}
+$('g').innerHTML=html;
+const li=(w,i)=>`<li><button data-i="${i}"><span class="n">${w.n}</span><span><span class="tag${w.t==='상식'?' s':''}">${w.t}</span> ${w.q} <small>(${w.l}자)</small></span></button></li>`;
+$('la').innerHTML=W.map((w,i)=>w.d==='a'?li(w,i):'').join('');
+$('ld').innerHTML=W.map((w,i)=>w.d==='d'?li(w,i):'').join('');
+const prev=LIST[at-1],next=LIST[at+1];
+$('pv').innerHTML=prev?`<a class="back" href="puzzle.html?p=${prev.id}">← 이전 퍼즐</a>`:`<a class="back" href="./">← 퍼즐 목록</a>`;
+$('nx').innerHTML=next?`<a href="puzzle.html?p=${next.id}">다음 퍼즐 →</a>`:'';
+$('pi').textContent=`퍼즐 ${at+1} / ${LIST.length}`;
+
+function draw(){
+  for(const k in cells){const b=btn(k);b.querySelector('span').textContent=S.v[k]||'';
+    b.className='cell l'+(sel>=0&&W[sel].k.includes(k)?' on':'')+(k===cur?' here':'')+(marks[k]?' '+marks[k]:'')+(S.h[k]?' hint':'')}
+  document.querySelectorAll('.clues li button').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('on',i===sel);b.classList.toggle('done',!!S.solved[i])});
+  $('pg').textContent=S.solved.filter(Boolean).length+'/'+W.length;$('ht').textContent=S.hints;
+  if(sel>=0){const w=W[sel];$('cn').textContent=`${w.n}번 ${w.d==='a'?'가로':'세로'} · ${w.l}자`;
+    $('ct').innerHTML=`<span class="tag${w.t==='상식'?' s':''}">${w.t}</span>`;$('q').textContent=w.q;
+    $('ans').placeholder=w.k.map(k=>S.v[k]||'□').join(' ')}
+}
+function pick(i,k){sel=i;cur=k||W[i].k[0];say('');$('ans').value='';draw()}
+function say(t,c){const m=$('msg');m.textContent=t;m.className=c||''}
+function fmt(ms){const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function tick(){$('tm').textContent=fmt((S.done||Date.now())-S.t0)}
+function lock(on){busy=on;['bc','bh','bs'].forEach(id=>$(id).disabled=on)}
+function dialog(h,t,btns){$('dh').textContent=h;$('dt').textContent=t;$('db').innerHTML='';
+  btns.forEach(([label,fn,go])=>{const b=document.createElement('button');b.textContent=label;if(go)b.className='go';b.onclick=()=>{$('dlg').classList.remove('show');fn&&fn()};$('db').appendChild(b)});
+  $('dlg').classList.add('show');$('db').firstChild.focus()}
+const filled=()=>Object.keys(cells).every(k=>S.v[k]);
+
+async function check(quiet){
+  if(busy)return;lock(true);if(!quiet)say('채점 중…');
+  try{const res=(await api('check',{vals:S.v})).result;S.solved=res.words;save();
+    const n=res.words.filter(Boolean).length;
+    if(n===W.length&&!S.done){S.done=Date.now();save();draw();
+      dialog('퍼즐 완성!',`걸린 시간 ${fmt(S.done-S.t0)} · 힌트 ${S.hints}번. 이제 제출해 주세요.`,[['나중에'],['지금 제출하기',submit,1]]);say('모두 맞았어요!','ok');return}
+    if(!quiet){marks={};let bad=0;for(const k in res.cells){marks[k]=res.cells[k]?'good':'wrong';if(!res.cells[k])bad++}
+      const empty=Object.keys(cells).filter(k=>!S.v[k]).length;
+      say(bad?`틀린 칸 ${bad}개가 빨갛게 표시됐어요. 빈칸 ${empty}개.`:`틀린 칸은 없어요! 빈칸 ${empty}개.`,bad?'bad':'ok');
+      setTimeout(()=>{marks={};draw()},4000)}
+    draw()
+  }catch(e){say('채점하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.','bad')}
+  finally{lock(false)}
+}
+
+function submit(){
+  if(!P.ban||!P.no||!P.name){say('위쪽에 반, 번호, 이름을 모두 써 주세요.','bad');$(!P.ban?'ban':!P.no?'no':'name').focus();return}
+  if(needCode&&!P.code){say('선생님이 알려 준 입장 코드를 위쪽에 써 주세요.','bad');$('code').focus();return}
+  const sec=Math.round(((S.done||Date.now())-S.t0)/1000);
+  const note=S.done?'':` 아직 다 풀지 않았어요(채점된 정답 ${S.solved.filter(Boolean).length}개). 지금 상태로 제출됩니다.`;
+  dialog('제출할까요?',`${PZ.title} · ${P.ban}반 ${P.no}번 ${P.name} · 걸린 시간 ${fmt(sec*1000)} · 힌트 ${S.hints}번.${note}`,[['취소'],['제출하기',async()=>{
+    lock(true);say('제출 중…');
+    try{const r=await api('submit',{ban:P.ban,no:P.no,name:P.name,code:P.code,vals:S.v,hints:S.hints,sec});
+      S.sent=1;save();say('제출되었어요.','ok');
+      dialog('제출 완료',`${PZ.title} · 점수 ${r.score}점 · 맞힌 낱말 ${r.n}/${r.total} · ${r.time}`,next?[['닫기'],['다음 퍼즐 풀기',()=>location.href='puzzle.html?p='+next.id,1]]:[['닫기'],['퍼즐 목록으로',()=>location.href='./',1]]);
+    }catch(e){say(e.message==='code'?'입장 코드가 맞지 않아요. 선생님께 확인해 주세요.':'제출하지 못했어요. 다시 눌러 주세요.','bad')}
+    finally{lock(false)}
+  },1]]);
+}
+
+$('g').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,ws=cells[k].ws;
+  const i=ws.length>1&&ws.includes(sel)&&cur===k?ws.find(x=>x!==sel):(ws.includes(sel)?sel:ws[0]);pick(i,k);$('ans').focus()});
+document.querySelector('.clues').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){pick(+b.dataset.i);$('ans').focus()}});
+$('f').addEventListener('submit',e=>{e.preventDefault();if(sel<0)return say('먼저 단서나 칸을 고르세요.','bad');
+  const w=W[sel],v=[...$('ans').value.replace(/\s/g,'')];
+  if(v.length!==w.l)return say(`${w.l}글자로 써야 해요. (지금 ${v.length}글자)`,'bad');
+  v.forEach((ch,j)=>{const k=w.k[j];if(!S.h[k]){S.v[k]=ch;delete marks[k]}});
+  W.forEach((x,i)=>{if(x.k.some(k=>w.k.includes(k)))S.solved[i]=false});save();$('ans').value='';
+  const nx=W.findIndex((x,i)=>i>sel&&x.k.some(k=>!S.v[k]));
+  if(nx>=0){sel=nx;cur=W[nx].k[0];draw();say(`넣었어요. 다음은 ${W[nx].n}번 ${W[nx].d==='a'?'가로':'세로'}.`,'ok')}
+  else{draw();say('칸에 넣었어요.','ok')}
+  if(filled())check(true)});
+$('bc').onclick=()=>check(false);
+$('bh').onclick=async()=>{if(sel<0)return say('힌트를 받을 낱말을 먼저 고르세요.','bad');if(busy)return;
+  lock(true);say('힌트를 가져오는 중…');let full=false;
+  try{const h=(await api('hint',{i:sel,vals:S.v})).result;
+    if(!h){S.solved[sel]=true;save();draw();return say('이 낱말은 이미 맞았어요.','ok')}
+    S.v[h.k]=h.ch;S.h[h.k]=1;S.hints++;delete marks[h.k];cur=h.k;save();draw();say('한 글자를 열었어요. 힌트 칸은 점으로 표시돼요.','ok');
+    full=filled();
+  }catch(e){say('힌트를 가져오지 못했어요. 다시 눌러 주세요.','bad')}
+  finally{lock(false)}
+  if(full)check(true)};
+$('be').onclick=()=>{if(sel<0)return;W[sel].k.forEach(k=>{if(!S.h[k])delete S.v[k];delete marks[k]});W.forEach((x,i)=>{if(x.k.some(k=>W[sel].k.includes(k)))S.solved[i]=false});save();draw();say('지웠어요. (힌트 글자는 남아요)')};
+$('bs').onclick=submit;
+$('br').onclick=()=>dialog('처음부터 할까요?',`${PZ.title}의 채운 글자와 힌트, 시간이 모두 지워져요. (이미 제출한 기록은 그대로 남아요)`,[['취소'],['처음부터',()=>{
+  S=blank();marks={};save();pick(0);tick();say('새로 시작해요.')},1]]);
+setInterval(tick,1000);tick();pick(0);
+}
+</script>
+</body>
+</html>
